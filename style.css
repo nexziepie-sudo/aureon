@@ -257,7 +257,7 @@
   }
   
   .hero-title {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Playfair', serif;
     font-weight: 900;
     font-size: clamp(2.1rem, 4.2vw, 3.5rem);
     line-height: 1.08;
