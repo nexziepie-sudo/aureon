@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AUREON — Assembled Ready-to-Fly ESP32 Drones &amp; Firmware</title>
+
+  <!-- GOOGLE FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:wght@800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- FONT AWESOME -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <!-- STYLES -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- SUPABASE -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- APP SCRIPT -->
+  <script defer src="script.js"></script>
+</head>
+
+<body data-ad-png="esp32.png">
+
+  <!-- =====================================================
+       NAVBAR
+       ===================================================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+
+      <a href="#home" class="brand-logo" aria-label="AUREON Home">
+        <span class="brand-title">AUREON アウレオン</span>
+      </a>
+
+      <div class="nav-actions">
+
+        <div class="nav-socials" aria-label="Social Links">
+          <a
+            href="https://facebook.com/Aureon2026"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook"
+          >
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a
+            href="https://instagram.com/aureon2026.ph"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+          >
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a
+            href="https://x.com/AUREON2026"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="X"
+          >
+            <i class="fa-brands fa-x-twitter"></i>
+          </a>
+        </div>
+
+        <a href="signin.html" class="logout-btn" id="logoutBtn">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>LOG OUT</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- =====================================================
+       HERO SECTION
+       ===================================================== -->
+  <main>
+    <section id="home" class="hero-service">
+      <div class="container hero-service-grid">
+
+        <div class="hero-service-left">
+          <h1 class="hero-title">Ready-to-Fly ESP32 Drones</h1>
+
+          <p class="hero-desc">
+            Precision-assembled, flight-tested, and pre-calibrated ESP32
+            quadcopters built for enthusiasts, creators, and developers.
+            Unbox and fly immediately—with open-access OTA &amp; USB firmware
+            updates included for life.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#drone-catalog" class="btn-gold">
+              <i class="fa-solid fa-helicopter"></i>
+              EXPLORE READY-TO-FLY DRONES
+            </a>
+
+            <a href="#firmware-hub" class="btn-outline">
+              <i class="fa-solid fa-microchip"></i>
+              DOWNLOAD FIRMWARE
+            </a>
+          </div>
+
+          <div class="trust-badges">
+            <span><i class="fa-solid fa-circle-check"></i> 100% Factory Assembled &amp; Tuned</span>
+            <span><i class="fa-solid fa-circle-check"></i> ESP32-S3 Flight Controller</span>
+            <span><i class="fa-solid fa-circle-check"></i> Free Lifetime Firmware Updates</span>
+          </div>
+        </div>
+
+        <div class="hero-service-right">
+          <div class="hero-visual-card">
+            <img src="droneesp32.jpg" alt="Aureon Assembled ESP32 Drone" />
+            <div class="hero-visual-caption">
+              <span class="badge-pill">PRE-CALIBRATED &amp; FLIGHT TESTED</span>
+              <p>
+                Every AUREON drone ships bench-tested with PID tuning,
+                barometer hold, and Wi-Fi/ESP-NOW telemetry ready out of the box.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         ASSEMBLED ESP32 DRONES CATALOG
+         ===================================================== -->
+    <section id="drone-catalog" class="repair-section">
+      <div class="container">
+
+        <div class="section-header-row">
+          <div>
+            <h2 class="section-heading">CHOOSE YOUR <span>ESP32 DRONE</span></h2>
+            <p class="section-sub">
+              All drones are <strong>fully assembled and flight-calibrated</strong>.
+              Select a model below to compare Bind-N-Fly (BNF) and Ready-to-Fly (RTF) consumer bundles.
+            </p>
+          </div>
+
+          <div class="transparency-notice">
+            <i class="fa-solid fa-shield-halved"></i>
+            <div>
+              <strong>Zero Soldering Required</strong>
+              <span>Pre-flashed &amp; Hover-Tested Before Dispatch</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="repair-controls">
+          <div class="control-group control-group-models">
+            <label class="control-label">1. Select Drone Series:</label>
+            <div class="model-pills" id="modelPills" role="group" aria-label="ESP32 Drone Models">
+              <button type="button" class="model-pill active" data-model="AUREON Nano X1" aria-pressed="true">
+                AUREON Nano X1
+              </button>
+              <button type="button" class="model-pill" data-model="SkyHawk S3 FPV" aria-pressed="false">
+                SkyHawk S3 FPV
+              </button>
+              <button type="button" class="model-pill" data-model="CineWhoop C2" aria-pressed="false">
+                CineWhoop C2
+              </button>
+              <button type="button" class="model-pill" data-model="Ranger LR-Pro" aria-pressed="false">
+                Ranger LR-Pro
+              </button>
+              <button type="button" class="model-pill" data-model="HeavyLift V4" aria-pressed="false">
+                HeavyLift V4
+              </button>
+            </div>
+          </div>
+
+          <div class="control-group control-group-filter">
+            <label for="bundleCategoryFilter" class="control-label">2. Filter Package Type:</label>
+            <select id="bundleCategoryFilter" class="styled-select">
+              <option value="all">All Available Packages</option>
+              <option value="rtf">Ready-to-Fly (Complete Kit)</option>
+              <option value="bnf">Drone Only (Bind-N-Fly / App Control)</option>
+              <option value="pro">Pro Creator &amp; Telemetry Bundle</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="repair-grid" id="droneListContainer">
+          <!-- Populated by script.js -->
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         ESP32 FIRMWARE DOWNLOAD HUB
+         ===================================================== -->
+    <section id="firmware-hub" class="firmware-section">
+      <div class="container">
+
+        <div class="section-header-row">
+          <div>
+            <h2 class="section-heading">ESP32 <span>FIRMWARE DOWNLOADS</span></h2>
+            <p class="section-sub">
+              Keep your drone updated with official AUREON FlightOS builds.
+              Supports wireless OTA updates via the AUREON mobile app or direct USB-C flashing.
+            </p>
+          </div>
+
+          <div class="transparency-notice">
+            <i class="fa-solid fa-code-branch"></i>
+            <div>
+              <strong>Latest Stable: FlightOS v2.4.1</strong>
+              <span>ESP-IDF v5.2 &bull; Low-Latency ESP-NOW</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="firmware-toolbar">
+          <div class="control-group">
+            <label for="firmwareModelSelect" class="control-label">
+              Filter Firmware by Drone / Chipset:
+            </label>
+            <select id="firmwareModelSelect" class="styled-select">
+              <option value="all">All Models (ESP32-S3 / ESP32-C3)</option>
+              <option value="AUREON Nano X1">AUREON Nano X1 (ESP32-C3 Mini)</option>
+              <option value="SkyHawk S3 FPV">SkyHawk S3 FPV (ESP32-S3 Dual-Core)</option>
+              <option value="CineWhoop C2">CineWhoop C2 (ESP32-S3 + Optical Flow)</option>
+              <option value="Ranger LR-Pro">Ranger LR-Pro (ESP32-S3 + GPS/LoRa)</option>
+              <option value="HeavyLift V4">HeavyLift V4 (ESP32-S3 Octo-PWM)</option>
+            </select>
+          </div>
+
+          <div class="flash-guide-box">
+            <strong>OTA:</strong> Connect to <code>AUREON-DRONE-XXXX</code> Wi-Fi &rarr;
+            Open <code>192.168.4.1/update</code> &rarr; Upload <code>.bin</code>
+          </div>
+        </div>
+
+        <div class="firmware-grid" id="firmwareListContainer">
+          <!-- Populated by script.js -->
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+
+  <!-- =====================================================
+       FOOTER
+       ===================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p class="copyright">&copy; 2026 AUREON. All rights reserved.</p>
+    </div>
+  </footer>
+
+
+  <!-- =====================================================
+       DRAGGABLE PNG ADVERTISEMENT (RIGHT EDGE)
+       ===================================================== -->
+  <div class="edge-ad-widget is-open" id="edgeAdWidget" aria-label="Promotional Advertisement">
+    <button type="button" class="edge-ad-x" id="closeEdgeAdBtn" aria-label="Close Advertisement">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div class="edge-ad-drag-handle" id="edgeAdDragHandle" title="Drag along device edge">
+      <a
+        href="https://shopee.ph/aureon2026"
+        class="edge-ad-link"
+        id="edgeAdLink"
+        draggable="false"
+        aria-label="View AUREON promotion"
+      >
+        <img
+          src="esp32.png"
+          alt="AUREON Promo"
+          class="edge-ad-png"
+          id="adPngImg"
+          draggable="false"
+        />
+      </a>
+    </div>
+  </div>
+
+
+  <!-- =====================================================
+       BOTTOM-RIGHT HELP SUPPORT WIDGET
+       ===================================================== -->
+  <div class="help-support-widget" id="helpSupportWidget" aria-label="Help &amp; Support">
+
+    <div
+      class="help-support-panel"
+      id="helpSupportPanel"
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="helpSupportTitle"
+      aria-hidden="true"
+    >
+      <div class="help-support-head">
+        <div>
+          <span class="help-support-tag">AUREON SUPPORT</span>
+          <h3 id="helpSupportTitle">Flight &amp; Firmware Help</h3>
+        </div>
+        <button
+          type="button"
+          class="help-support-close"
+          id="closeHelpSupportBtn"
+          aria-label="Close Help Support"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <p class="help-support-desc">
+        Need help flashing ESP32 FlightOS, calibrating ESCs, or tracking an order?
+      </p>
+
+      <div class="help-support-actions">
+        <a href="#firmware-hub" class="help-support-link" id="helpFirmwareJump">
+          <i class="fa-solid fa-microchip"></i>
+          <span>OTA &amp; USB Flashing Guide</span>
+        </a>
+
+        <button
+          type="button"
+          class="help-support-link open-inquiry"
+          id="helpMessageTechBtn"
+          data-badge="TECHNICAL &amp; ORDER SUPPORT"
+          data-title="ESP32 Drone &amp; Firmware Support"
+          data-specs="Include your drone model, ESP32 chipset, and issue details"
+        >
+          <i class="fa-solid fa-headset"></i>
+          <span>Message Flight Engineer</span>
+        </button>
+
+        <a
+          href="https://facebook.com/Aureon2026"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="help-support-link"
+        >
+          <i class="fa-brands fa-facebook-messenger"></i>
+          <span>Chat on Facebook</span>
+        </a>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="help-support-fab"
+      id="toggleHelpSupportBtn"
+      aria-expanded="false"
+      aria-controls="helpSupportPanel"
+    >
+      <i class="fa-solid fa-life-ring"></i>
+      <span>HELP</span>
+    </button>
+
+  </div>
+
+
+  <!-- =====================================================
+       ONE-TIME TERMS & AGREEMENT MODAL
+       ===================================================== -->
+  <div
+    class="modal-overlay"
+    id="termsModal"
+    aria-hidden="true"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="termsTitle"
+  >
+    <div class="modal-panel terms-modal-panel">
+      <div class="modal-top">
+        <span class="modal-badge">AUREON FLIGHT SAFETY &amp; STORE TERMS</span>
+        <h3 id="termsTitle">READY-TO-FLY CONSUMER GUIDELINES</h3>
+        <p>Please review our drone operation and firmware guidelines before proceeding.</p>
+      </div>
+
+      <div class="terms-body">
+        <div class="terms-block">
+          <h4>1. Pre-Calibrated Hardware &amp; Warranty</h4>
+          <p>
+            Every AUREON ESP32 drone is hand-assembled, PID-tuned, and hover-tested
+            prior to shipping. Electronics and flight controllers are covered by a
+            6-month factory hardware warranty.
+          </p>
+        </div>
+
+        <div class="terms-block">
+          <h4>2. Responsible Flight &amp; Official Firmware</h4>
+          <p>
+            Always fly in open, safe areas in compliance with local CAAP/aviation rules.
+            Only flash verified AUREON FlightOS <code>.bin</code> releases matching your
+            exact drone model to prevent ESC or sensor miscalibration.
+          </p>
+        </div>
+      </div>
+
+      <button type="button" class="btn-gold full-width" id="acceptTermsBtn">
+        I UNDERSTAND &amp; AGREE
+      </button>
+    </div>
+  </div>
+
+
+  <!-- =====================================================
+       DRONE ORDER / SUPPORT MODAL (WEB3FORMS)
+       ===================================================== -->
+  <div
+    class="modal-overlay"
+    id="inquiryModal"
+    aria-hidden="true"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="inquiryModalTitle"
+  >
+    <div class="modal-panel">
+
+      <button type="button" class="modal-x" id="closeInquiryModal" aria-label="Close Order Modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="modal-top">
+        <span class="modal-badge" id="inquiryModalBadge">ASSEMBLED ESP32 DRONE ORDER</span>
+        <h3 id="inquiryModalTitle">AUREON DRONE ORDER</h3>
+        <p id="inquiryModalSpecs">Select a drone package.</p>
+      </div>
+
+      <form id="aureonInquiryForm" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="770acb4a-c3a9-46c0-9c25-9118750c6111" />
+        <input type="hidden" name="subject" id="inquirySubject" value="AUREON ESP32 Drone Order" />
+        <input type="hidden" name="selected_drone_package" id="inquiryBuildInput" value="" />
+        <input type="hidden" name="package_breakdown" id="inquirySpecsInput" value="" />
+        <input type="checkbox" name="botcheck" style="display: none;" />
+
+        <div class="input-field">
+          <label for="senderName">Your Full Name *</label>
+          <input type="text" id="senderName" name="name" placeholder="Enter your full name" required />
+        </div>
+
+        <div class="input-two-col">
+          <div class="input-field">
+            <label for="senderEmail">Email Address *</label>
+            <input type="email" id="senderEmail" name="email" placeholder="you@example.com" required />
+          </div>
+
+          <div class="input-field">
+            <label for="senderContact">Mobile / Viber / Messenger *</label>
+            <input type="text" id="senderContact" name="contact" placeholder="+63 9XX XXX XXXX" required />
+          </div>
+        </div>
+
+        <div class="input-field">
+          <label for="senderMessage">Delivery Address &amp; Custom Tuning Notes *</label>
+          <textarea
+            id="senderMessage"
+            name="message"
+            rows="3"
+            placeholder="Enter your shipping city/address, preferred receiver mode (Wi-Fi App / ESP-NOW / ELRS), or questions..."
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn-gold full-width" id="submitFormBtn">
+          PLACE ORDER / RESERVE UNIT
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+
+        <div id="inquiryFeedback" class="inquiry-feedback" role="status"></div>
+      </form>
+
+    </div>
+  </div>
+
+</body>
+</html>
